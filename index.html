@@ -1,0 +1,48 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Creative Kanji (Web)</title>
+<link rel="preconnect" href="https://unpkg.com">
+<style>
+  :root{--bg:#0f172a;--panel:#111827;--ink:#0ea5e9;}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:#e5e7eb;font:14px/1.4 system-ui,-apple-system,"Noto Sans JP",sans-serif}
+  header{padding:10px 12px;background:linear-gradient(90deg,#1e3a8a,#0ea5e9);font-weight:700}
+  main{display:grid;grid-template-columns:260px 1fr 220px;height:calc(100vh - 48px)}
+  aside,#tools{background:#111827;border-right:1px solid #1f2937} #tools{border-left:1px solid #1f2937}
+  .section{padding:12px} .palette{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .palette button,.toolbar button{padding:10px;background:#1f2937;color:#e5e7eb;border:1px solid #374151;border-radius:10px;cursor:pointer}
+  .palette button:hover,.toolbar button:hover{border-color:#4b5563}
+  #stageWrap{display:flex;align-items:center;justify-content:center;background:#0b1220}
+  svg{background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);touch-action:none}
+  .grid line{stroke:#e5e7eb;stroke-width:1;opacity:.6} .node{fill:none;stroke:#000;stroke-width:2} .node.selected{stroke:var(--ink)}
+</style>
+<!-- Paper.js for boolean union -->
+<script src="https://unpkg.com/paper@0.12.17/dist/paper-full.min.js"></script>
+</head><body>
+<header>Creative Kanji (Web)</header>
+<main>
+  <aside><div class="section">
+    <h3>部品パレット</h3>
+    <div id="palette" class="palette"></div>
+    <div style="color:#9ca3af;font-size:12px;margin-top:6px">クリックでキャンバスへ配置</div>
+  </div></aside>
+
+  <div id="stageWrap">
+    <svg id="stage" width="1024" height="1024" viewBox="0 0 1024 1024">
+      <g class="grid" id="grid"></g>
+      <g id="layer"></g>
+    </svg>
+  </div>
+
+  <div id="tools"><div class="section"><h3>操作</h3><div class="toolbar">
+    <button id="rotMinus">回転 -15°</button>
+    <button id="rotPlus">回転 +15°</button>
+    <button id="scaleDown">縮小 ×0.9</button>
+    <button id="scaleUp">拡大 ×1.1</button>
+    <hr style="border-color:#374151;margin:10px 0">
+    <button id="exportSvg">SVG 保存（レイヤー）</button>
+    <button id="exportUnion">SVG 保存（Union）</button>
+    <button id="exportPng">PNG 保存</button>
+  </div></div></div>
+</main>
+<script src="./main.js"></script>
+</body></html>
